@@ -1,41 +1,31 @@
-
-
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.Arrays;
-import java.util.Scanner;
-import java.util.stream.IntStream;
+import java.util.StringTokenizer;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-        Scanner sc = new Scanner(System.in);
-
-        int N = sc.nextInt();
+        int N = toInt(br.readLine());
         int[] arr = new int[N];
-
         for (int i = 0; i < N; i++) {
-            arr[i] = sc.nextInt();
+            arr[i] = toInt(br.readLine());
         }
 
-        for (int i = 0; i < arr.length; i++) {
+        int[] array = Arrays.stream(arr).sorted()
+                .toArray();
 
-            for (int j = 0; j < arr.length; j++) {
-
-                int one = arr[i];
-                int two = arr[j];
-
-                if (two > one) {
-                    arr[i] = two;
-                    arr[j] = one;
-                }
-
-            }
-
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < N; i++) {
+            sb.append(array[i]).append("\n");
         }
 
+        System.out.println(sb);
+    }
 
-        for (int i = 0; i < arr.length; i++) {
-            System.out.println(arr[i]);
-        }
+    static int toInt(String s) {
+        return Integer.parseInt(s);
     }
 }
